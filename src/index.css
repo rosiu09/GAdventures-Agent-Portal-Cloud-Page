@@ -1,0 +1,521 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "DM Sans", sans-serif !important;
+  font-optical-sizing: auto;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+textarea {
+  resize: none;
+}
+
+:root {
+  --primary-bg-color: #ffffff;
+  --primary-text-color: #242239;
+  --primary-error-color: #e0311a;
+  --primary-neutral-color: #f6f6fa;
+  --primary-disabled-color: #666666;
+  --primary-light-color: #ffffff;
+  --primary-purple-color: #513394;
+  --primary-link-color: #0061ef;
+  --primary-outline-color: #3f96fd;
+  --primary-success-color: #41cc4f;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary-outline-color);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+
+.form-column.active:not(.isError) input:focus,
+.form-column.active:not(.isError) select:focus,
+.form-column.active:not(.isError) textarea:focus {
+  outline: 2px solid var(--primary-success-color) !important;
+}
+
+.form-column:has(input:focus) > label,
+.form-column:has(textarea:focus) > label,
+.form-column:has(select:focus) > label {
+  font-weight: bold;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-bg-color: #242239;
+    --primary-text-color: #ffffff;
+    --primary-error-color: #e0311a;
+    --primary-neutral-color: #ffffff;
+    --primary-disabled-color: #666666;
+    --primary-light-color: #ffffff;
+    --primary-purple-color: #513394;
+    --primary-link-color: #ffffff;
+    --primary-outline-color: #3f96fd;
+    --primary-success-color: #41cc4f;
+  }
+}
+
+body {
+  background-color: #f5f5f5;
+  width: 100%;
+}
+
+html {
+  font-size: 62.5%;
+  width: 100%;
+}
+
+.form-container {
+  padding: 2.4rem;
+  width: 100%;
+  max-width: 47.2rem;
+  background-color: var(--primary-bg-color);
+  border-radius: 1.6rem;
+  margin: 1.6rem auto;
+}
+
+.form {
+  width: 100%;
+}
+
+.form .form-step {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.6rem;
+  row-gap: 1.6rem;
+}
+
+.form-step.active {
+  display: grid;
+}
+
+.grid-span-2 {
+  grid-column: 1 / span 2;
+}
+
+@media only screen and (max-width: 430px) {
+  .form .form-step {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-span-2 {
+    grid-column: 1;
+  }
+
+  .mbl-hide {
+    display: none !important;
+    height: 0;
+    width: 0;
+    border: 0;
+  }
+}
+
+.span-required {
+  color: var(--primary-error-color);
+}
+
+select {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewbox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%23504E61' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  background-position: calc(100% - 1.5rem) center !important;
+  -moz-appearance: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+#comment {
+  resize: none;
+}
+
+a {
+  color: var(--primary-link-color);
+  text-decoration: underline;
+}
+
+.form-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-column label {
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  font-weight: 400;
+  color: var(--primary-text-color);
+}
+
+.form-column.isError label {
+  color: var(--primary-error-color);
+  font-weight: bold;
+}
+
+.form-column input,
+.form-column select,
+.form-column textarea {
+  font-size: 1.4rem;
+  line-height: 2rem;
+  background-color: var(--primary-neutral-color);
+  color: var(--primary-text-color);
+  border: 0;
+  padding: 1.4rem 1rem;
+  border-radius: 0.8rem;
+  width: 100%;
+}
+
+.form-column input::placeholder {
+  font-size: 1.4rem;
+  line-height: 2rem;
+  font-family: "DM Sans", sans-serif;
+  color: var(--primary-disabled-color);
+}
+
+.error-input {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--primary-error-color);
+  padding: 1rem 0.5rem 0rem 1rem;
+  display: none;
+}
+
+.form-column.isError .error-input {
+  display: block;
+}
+
+.error-submit {
+  display: block;
+}
+
+/* .form-column.isError input,
+        .form-column.isError select {
+            outline: 2px solid var(--primary-error-color); 
+            outline-offset: 2px;
+        } */
+
+.form-column .input-container {
+  position: relative;
+}
+
+.form-column .error-icon {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 10px; /* adjust padding */
+  transform: translateY(-50%);
+  pointer-events: none; /* so it doesn’t block clicks on input */
+}
+
+.form-column .error-icon.error-icon--select {
+  right: 35px;
+}
+
+.form-column.isError .error-icon {
+  display: block;
+}
+
+.form-column.isError input {
+  padding-right: 30px;
+}
+
+.terms {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--primary-text-color);
+  margin-bottom: 1.6rem;
+}
+
+.terms label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+/* Hide the default checkbox */
+.terms input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: 1 0 16px;
+  margin: 0;
+  border: 1px solid #beb8c4;
+  border-radius: 4px;
+  background-color: #ffffff;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Checkmark */
+
+.terms input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 3px;
+  height: 6px;
+  border: solid var(--primary-light-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Checkmark */
+.terms input[type="checkbox"]:hover::after {
+  opacity: 1;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Show checkmark when checked */
+.terms input[type="checkbox"]:checked::after {
+  opacity: 1;
+}
+
+.terms input[type="checkbox"]:checked {
+  background-color: var(--primary-purple-color);
+  border: none;
+}
+
+.btn {
+  border: 2px solid var(--primary-purple-color);
+  width: 100%;
+  color: var(--primary-light-color);
+  font-size: 1.6rem;
+  line-height: 2.4rem;
+  font-weight: bold;
+  padding: 1.2rem 0;
+  background-color: var(--primary-purple-color);
+  font-family: "DM Sans", sans-serif;
+  border-radius: 1.6rem;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--primary-purple-color);
+}
+
+.btn:active {
+  transition: all 0.5ms;
+  background-color: var(--primary-purple-color);
+  color: var(--primary-light-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn:hover {
+    background-color: white;
+    color: var(--primary-purple-color);
+  }
+
+  .btn:active {
+    transition: all 150ms;
+    background-color: var(--primary-purple-color);
+    color: var(--primary-light-color);
+  }
+}
+
+.error-submit {
+  padding-bottom: 0;
+  font-size: 1.1rem;
+}
+
+@media only screen and (max-width: 430px) {
+  .error-submit {
+    height: auto;
+  }
+}
+
+.radio-group {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--primary-text-color);
+}
+
+.radio-group label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  /* margin-bottom: 1.6rem; */
+}
+
+/* Custom radio buttons */
+.radio-group input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  border: 1px solid #beb8c4;
+  border-radius: 50%; /* circular */
+  background-color: #ffffff;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+}
+
+/* Inner dot */
+.radio-group input[type="radio"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-light-color);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.radio-group input[type="radio"]:hover::after {
+  opacity: 0.5;
+}
+
+/* Checked state */
+.radio-group input[type="radio"]:checked {
+  background-color: var(--primary-purple-color);
+  border: none;
+}
+
+.radio-group input[type="radio"]:checked::after {
+  opacity: 1;
+}
+
+/* Main label normal by default */
+.form-column.radio-column > label {
+  font-weight: normal;
+}
+
+/* Bold main label only when a radio is focused */
+.form-column.radio-column:has(input[type="radio"]:focus) > label {
+  font-weight: bold;
+}
+
+/* Bold only the selected radio text */
+.radio-group input[type="radio"]:checked + span {
+  font-weight: bold;
+}
+
+/* When there's an error, bold only the FIRST label inside .radio-column */
+.form-column.radio-column.isError > label {
+  font-weight: bold;
+  color: var(--primary-error-color); /* optional if you want it red */
+}
+
+/* Prevent radio option labels from inheriting the bold */
+.form-column.radio-column.isError .radio-group label {
+  font-weight: normal;
+  color: var(--primary-text-color); /* reset to normal */
+}
+
+.form-column.isError input:not([type="radio"]),
+.form-column.isError select {
+  outline: 2px solid var(--primary-error-color);
+  outline-offset: 2px;
+}
+
+.title-sub {
+  font-size: 1.6rem;
+  line-height: 2.4rem;
+  font-weight: bold;
+}
+
+.country-note {
+  margin-top: 0.8rem;
+  margin-bottom: 0 !important;
+}
+
+.G-logo {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin: 0 auto;
+  border: 0;
+}
+
+.main--text {
+  margin-bottom: 1.6rem;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  font-weight: 400;
+  color: var(--primary-text-color);
+}
+
+.footer-bottom {
+  margin-top: 1.6rem;
+  font-size: 1.3rem;
+  line-height: 2rem;
+  font-weight: 400;
+  color: var(--primary-text-color);
+  text-align: center;
+}
+
+.loader {
+  border: 2px solid #f3f3f3; /* Light gray */
+  border-top: 2px solid #333; /* Dark spinner color */
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.input__telephone::after {
+  content: "+1";
+  display: flex;
+  -webkit-box-pack: center;
+  justify-content: center;
+  align-items: flex-end;
+  color: var(--primary-text-color);
+  position: absolute;
+  width: 3.5rem;
+  height: 4.6rem;
+  z-index: 999999;
+  left: 0px;
+  top: 0rem;
+  border-top-left-radius: 0.4rem;
+  border-bottom-left-radius: 0.4rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  padding-bottom: 0.3rem;
+  background-image: url("https://image.explore.gadventures.com/lib/fe34117473640578741673/m/1/bb6fed81-4c35-49f2-9048-42643a2af67f.png");
+  background-size: 60%;
+  background-repeat: no-repeat;
+  background-position: center 25%;
+  /* background-color: rgb(69, 69, 255); */
+  line-height: normal;
+}
+
+.input__telephone input {
+  padding-left: 3.5rem;
+}
